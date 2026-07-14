@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: cabecera('Área')}"></head>
+<body>
+<nav th:replace="~{fragmentos/plantilla :: navbar}"></nav>
+
+<div class="container my-4">
+    <h4 class="mb-3" th:text="${edicion} ? 'Editar área' : 'Nueva área'">Nueva área</h4>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="${edicion} ? @{/areas/actualizar/{id}(id=${areaId})} : @{/areas/guardar}"
+                  th:object="${area}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" th:field="*{nombre}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea class="form-control" rows="3" th:field="*{descripcion}"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a class="btn btn-outline-secondary" th:href="@{/areas}">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragmentos/plantilla :: pie}"></footer>
+</body>
+</html>

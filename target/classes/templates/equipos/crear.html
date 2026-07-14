@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: cabecera('Equipo')}"></head>
+<body>
+<nav th:replace="~{fragmentos/plantilla :: navbar}"></nav>
+
+<div class="container my-4">
+    <h4 class="mb-3" th:text="${edicion} ? 'Editar equipo' : 'Nuevo equipo'">Nuevo equipo</h4>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="${edicion} ? @{/equipos/actualizar/{id}(id=${equipoId})} : @{/equipos/guardar}"
+                  th:object="${equipo}" method="post">
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Código</label>
+                        <input type="text" class="form-control" th:field="*{codigo}" required>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" th:field="*{nombre}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Marca</label>
+                        <input type="text" class="form-control" th:field="*{marca}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Modelo</label>
+                        <input type="text" class="form-control" th:field="*{modelo}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">N.º de serie</label>
+                        <input type="text" class="form-control" th:field="*{numeroSerie}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" th:field="*{estado}">
+                            <option value="OPERATIVO">Operativo</option>
+                            <option value="EN_MANTENIMIENTO">En mantenimiento</option>
+                            <option value="FUERA_SERVICIO">Fuera de servicio</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Frecuencia (días)</label>
+                        <input type="number" class="form-control" th:field="*{frecuenciaMantenimientoDias}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Próximo mantenimiento</label>
+                        <input type="date" class="form-control" th:field="*{fechaProximoMantenimiento}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Área</label>
+                        <select class="form-select" th:field="*{areaId}" required>
+                            <option value="">Seleccione...</option>
+                            <option th:each="a : ${areas}" th:value="${a.id}" th:text="${a.nombre}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/equipos}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragmentos/plantilla :: pie}"></footer>
+</body>
+</html>
